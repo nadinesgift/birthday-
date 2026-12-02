@@ -1,530 +1,107 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3eb">
-<title>For My Rooof ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --ivory:#f7f3eb;
-  --paper:#fffdf8;
-  --burgundy:#783b48;
-  --wine:#542b35;
-  --beige:#e9dfd0;
-  --brown:#49372f;
-  --muted:#93847a;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--ivory);
-  color:var(--brown);
-  font-family:'Noto Serif Thai',serif;
-  font-weight:300;
-}
-button,input {font:inherit}
-button {cursor:pointer}
-.hero {
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:35px 24px;
-  position:relative;
-  overflow:hidden;
-}
-.eyebrow {
-  font:14px 'Cormorant Garamond',serif;
-  letter-spacing:4px;
-  color:var(--burgundy);
-  text-transform:uppercase;
-}
-.hero h1 {
-  font:500 clamp(58px,14vw,94px)/.95 'Cormorant Garamond',serif;
-  color:var(--wine);
-  margin:22px 0 10px;
-}
-.hero p {font-size:13px;color:var(--muted)}
-.heart {
-  color:var(--burgundy);
-  font-size:28px;
-  margin:18px 0;
-  animation:pulse 2s infinite;
-}
-@keyframes pulse {50% {transform:scale(1.18)}}
-.primary {
-  border:0;
-  background:var(--burgundy);
-  color:white;
-  border-radius:40px;
-  padding:13px 27px;
-  margin-top:24px;
-  font-size:12px;
-  letter-spacing:1px;
-}
-.scroll-note {
-  position:absolute;
-  bottom:25px;
-  font:13px 'Cormorant Garamond',serif;
-  letter-spacing:2px;
-  color:var(--muted);
-}
-section {
-  padding:80px 22px;
-  max-width:680px;
-  margin:auto;
-}
-.section-label {
-  font:14px 'Cormorant Garamond',serif;
-  letter-spacing:3px;
-  color:var(--burgundy);
-  text-align:center;
-}
-h2 {
-  text-align:center;
-  font:500 42px 'Cormorant Garamond',serif;
-  color:var(--wine);
-  margin:8px 0 32px;
-}
-.divider {
-  width:45px;height:1px;
-  background:var(--burgundy);
-  margin:20px auto;
-}
-.letter-wrap {
-  background:var(--paper);
-  padding:30px 23px;
-  border:1px solid #e8dfd3;
-  box-shadow:0 15px 45px #49372f0b;
-}
-.letter-top {
-  font:italic 23px 'Cormorant Garamond',serif;
-  color:var(--burgundy);
-  text-align:center;
-}
-.letter-content {
-  white-space:pre-line;
-  font-size:14px;
-  line-height:2.25;
-  color:#594940;
-  margin:25px 0;
-}
-.signature {
-  text-align:right;
-  font:italic 25px 'Cormorant Garamond',serif;
-  color:var(--burgundy);
-}
-.toggle {
-  display:block;
-  margin:22px auto 0;
-  border:1px solid var(--burgundy);
-  color:var(--burgundy);
-  background:transparent;
-  border-radius:30px;
-  padding:10px 24px;
-  font-size:12px;
-}
-.song-card {
-  text-align:center;
-  background:var(--beige);
-  padding:35px 22px;
-}
-.vinyl {
-  width:125px;height:125px;
-  border-radius:50%;
-  background:repeating-radial-gradient(circle,#382d2a 0 2px,#4d3c35 3px 5px);
-  margin:0 auto 22px;
-  display:grid;
-  place-items:center;
-  animation:spin 12s linear infinite;
-  animation-play-state:paused;
-}
-.vinyl.playing {animation-play-state:running}
-.vinyl span {
-  width:35px;height:35px;border-radius:50%;
-  background:var(--burgundy);
-  border:5px solid var(--beige);
-}
-@keyframes spin {to {transform:rotate(360deg)}}
-.song-title {
-  font:500 34px 'Cormorant Garamond',serif;
-  color:var(--wine);
-}
-.song-artist {
-  font:13px 'Cormorant Garamond',serif;
-  letter-spacing:2px;
-}
-.song-card input {
-  width:100%;
-  max-width:330px;
-  margin-top:23px;
-  padding:12px;
-  border:1px solid #cdbdae;
-  background:#fffaf3;
-  color:var(--brown);
-  outline:none;
-  font-size:12px;
-}
-.song-link {
-  display:inline-block;
-  margin-top:14px;
-  color:var(--burgundy);
-  font-size:12px;
-}
-.miss-card {
-  background:var(--paper);
-  border:1px solid #e8dfd3;
-  padding:38px 24px;
-  text-align:center;
-}
-.miss-message {
-  min-height:100px;
-  display:grid;
-  place-items:center;
-  font-size:15px;
-  line-height:2.1;
-  color:var(--wine);
-}
-.quiz-card {
-  background:var(--paper);
-  border:1px solid #e8dfd3;
-  padding:28px 22px;
-}
-.progress {
-  height:3px;background:var(--beige);
-  margin-bottom:25px;
-}
-.progress div {
-  height:100%;width:0;background:var(--burgundy);
-  transition:.3s;
-}
-.question {
-  font-size:17px;
-  line-height:1.8;
-  text-align:center;
-  margin-bottom:22px;
-}
-.answers {display:grid;gap:10px}
-.answer {
-  background:transparent;
-  border:1px solid #ded2c4;
-  padding:13px;
-  color:var(--brown);
-  font-size:13px;
-  transition:.2s;
-}
-.answer:active,.answer.selected {
-  background:#f1e5df;
-  border-color:var(--burgundy);
-}
-.result {
-  text-align:center;
-  line-height:2;
-  padding:20px 0;
-}
-footer {
-  text-align:center;
-  padding:45px 20px 65px;
-  background:var(--wine);
-  color:#f7eee5;
-}
-.footer-title {
-  font:italic 34px 'Cormorant Garamond',serif;
-}
-footer p {font-size:11px;opacity:.75}
-.hidden {display:none!important}
-.fade {animation:fade .5s ease}
-@keyframes fade {
-  from {opacity:0;transform:translateY(8px)}
-  to {opacity:1;transform:translateY(0)}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f1e8">
+  <meta name="description" content="A Little Birthday Surprise for Roof — made with love, by Nadine.">
+  <title>A Little Birthday Surprise for Roof</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">A LITTLE SURPRISE <span>♡</span></a>
+    <button class="sound-toggle" id="soundToggle" aria-label="เปิดหรือปิดเพลง">♫ <span>Music</span></button>
+  </header>
+  <audio id="bgMusic" src="assets/music/Nothing.mp3" preload="metadata" loop></audio>
 
-<header class="hero">
-  <div class="eyebrow">A little something for you</div>
-  <h1>My Rooof</h1>
-  <div class="heart">♡</div>
-  <p>ถึงลูกหมาคนโปรดของพี่เนดีน</p>
-  <button class="primary" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
-    OPEN YOUR LITTLE GIFT
-  </button>
-  <div class="scroll-note">MADE WITH LOVE · ALWAYS</div>
-</header>
-
-<section id="letter">
-  <div class="section-label">A LETTER FOR YOU</div>
-  <h2>Dear my puppy</h2>
-  <div class="divider"></div>
-
-  <div class="letter-wrap">
-    <div class="letter-top">To my little Rooof ♡</div>
-
-    <div id="letterText" class="letter-content hidden">ถึงลูกหมาของพี่เนดีน 🦮❤️
-
-โตขึ้นอีกปีแล้วนะคะ ขอให้ปีนี้ใจดีกับอ้วนมาก ๆ มีรอยยิ้มในทุกวันเลย เด็กดีของพี่ไม่เหมาะกับน้ำตาหรอกนะ ต่อจากนี้ไม่ต้องเสียใจคนเดียวแล้ว พี่เองก็ภาวนาให้น้องรูฟเจอแต่เรื่องดี ๆ ในทุกวันอยู่นะคะ
-
-ขอบคุณที่เกิดมาบนโลกนี้ พี่หวังว่าน้องรูฟจะอยู่ต่อไปอีกนาน ๆ เลย กว่าจะมาถึงวันนี้มันไม่ง่าย พี่ภูมิใจในตัวลูกหมามาก ๆ
-
-แต่น่าเสียดาย พี่ไม่มีอะไรให้เลย นอกจากทั้งตัวและหัวใจ เพราะงั้นต้องรับไว้นะคะ เก็บรักษาอย่างดีด้วยล่ะ
-
-พี่รักน้องรูฟที่สุดในโลก . .
-
-อยู่ให้พี่ตั้งใจรักไปจนกว่าโลกจะแตกเลยนะคะ</div>
-
-    <div id="signature" class="signature hidden">With all my love,<br>พี่เนดีน ♡</div>
-
-    <button class="toggle" id="letterBtn" onclick="toggleLetter()">
-      เปิดอ่านจดหมาย ♡
-    </button>
-  </div>
-</section>
-
-<section id="song">
-  <div class="section-label">OUR LITTLE SOUNDTRACK</div>
-  <h2>Our song</h2>
-  <div class="divider"></div>
-
-  <div class="song-card">
-    <div class="vinyl" id="vinyl"><span></span></div>
-    <div class="song-title">Nothing</div>
-    <div class="song-artist">JEREMY PASSION</div>
-    <p style="font-size:12px;line-height:2;margin-top:20px">
-      เพลงที่ทำให้พี่นึกถึงลูกหมาเสมอ ♡
-    </p>
-
-    <input id="songUrl" type="url" placeholder="วางลิงก์เพลง YouTube หรือ Spotify">
-    <br>
-    <button class="primary" onclick="saveSong()">บันทึกลิงก์เพลง</button>
-    <br>
-    <a id="songLink" class="song-link" target="_blank" rel="noopener">ฟังเพลงของเรา ↗</a>
-  </div>
-</section>
-
-<section id="miss">
-  <div class="section-label">WHEN YOU MISS ME</div>
-  <h2>A note for you</h2>
-  <div class="divider"></div>
-
-  <div class="miss-card">
-    <div style="font:italic 24px 'Cormorant Garamond';color:var(--burgundy)">
-      A little reminder...
-    </div>
-    <div class="miss-message" id="missMessage">
-      ถ้าวันนี้คิดถึงพี่ ลองกดอ่านข้อความดูนะคะ ♡
-    </div>
-    <button class="toggle" onclick="randomMessage()">สุ่มข้อความจากพี่ ♡</button>
-  </div>
-</section>
-
-<section id="quiz">
-  <div class="section-label">JUST FOR FUN</div>
-  <h2>How well do you know us?</h2>
-  <div class="divider"></div>
-
-  <div class="quiz-card">
-    <div class="progress"><div id="progressBar"></div></div>
-    <div id="quizArea">
-      <div class="question" id="question">พร้อมเล่นหรือยังคะ ลูกหมา?</div>
-      <div class="answers" id="answers">
-        <button class="answer" onclick="startQuiz()">เริ่มแบบทดสอบ ♡</button>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-card">
+        <div class="hero-ornament">✦ &nbsp; FOR MY DEAREST &nbsp; ✦</div>
+        <div class="hero-cover-wrap">
+          <img class="hero-cover" src="assets/hero-cover.png" alt="HAPPY ROOF’S DAY — if you see this letter, it means that you’re officially my favorite person — Nadine">
+        </div>
+        <button class="primary-btn" id="startBtn">Start the Surprise <span>→</span></button>
+        <div class="hero-bottom">MADE WITH LOVE, JUST FOR ROOF</div>
       </div>
-    </div>
-  </div>
-</section>
+      <a class="scroll-cue" href="#cake">SCROLL TO OPEN YOUR GIFT <span>↓</span></a>
+    </section>
 
-<footer>
-  <div class="footer-title">Forever, my Rooof.</div>
-  <div style="font-size:22px;margin:12px">♡</div>
-  <p>MADE WITH LOVE BY P' NADINE</p>
-  <p>ไม่ว่าจะวันไหน พี่ก็ยังเลือกน้องรูฟนะคะ</p>
-</footer>
-
-<script>
-function toggleLetter() {
-  const letter = document.getElementById('letterText');
-  const signature = document.getElementById('signature');
-  const btn = document.getElementById('letterBtn');
-  const opening = letter.classList.contains('hidden');
-
-  letter.classList.toggle('hidden');
-  signature.classList.toggle('hidden');
-
-  btn.textContent = opening ? 'พับเก็บจดหมาย ♡' : 'เปิดอ่านจดหมาย ♡';
-
-  if (opening) {
-    letter.classList.add('fade');
-    signature.classList.add('fade');
-  }
-}
-
-// เพลงประจำคู่
-const songInput = document.getElementById('songUrl');
-const songLink = document.getElementById('songLink');
-
-function updateSongLink(url) {
-  try {
-    const parsed = new URL(url);
-    if (!['https:', 'http:'].includes(parsed.protocol)) return false;
-    songLink.href = parsed.href;
-    songLink.style.display = 'inline-block';
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-const savedSong = localStorage.getItem('rooofSong');
-if (savedSong) {
-  songInput.value = savedSong;
-  updateSongLink(savedSong);
-} else {
-  songLink.href = 'https://www.youtube.com/results?search_query=Jeremy+Passion+Nothing';
-}
-
-function saveSong() {
-  const url = songInput.value.trim();
-  if (!updateSongLink(url)) {
-    alert('กรุณาใส่ลิงก์เพลงที่ถูกต้องนะคะ');
-    return;
-  }
-  localStorage.setItem('rooofSong', url);
-  alert('บันทึกลิงก์เพลงของเราแล้ว ♡');
-}
-
-// สุ่มข้อความคิดถึง
-const messages = [
-  'คิดถึงพี่เมื่อไหร่ ก็อย่าลืมนะคะว่ามีคนคนหนึ่งคิดถึงรูฟอยู่เสมอ',
-  'วันนี้เก่งมากแล้วนะคะ พักบ้างก็ได้ พี่ภูมิใจในตัวรูฟเสมอ',
-  'ไม่ต้องเป็นเด็กดีตลอดเวลาก็ได้นะคะ เป็นตัวเองกับพี่ก็พอ',
-  'ถ้าวันนี้เหนื่อยมาก ๆ ขอให้รู้ว่ายังมีพี่อยู่ตรงนี้นะ',
-  'พี่รักรูฟในวันที่ยิ้ม และยังรักในวันที่ร้องไห้ด้วยนะคะ',
-  'ลูกหมาของพี่ไม่จำเป็นต้องเก่งไปทุกเรื่อง แค่มีความสุขก็พอแล้ว',
-  'อย่าลืมกินข้าว ดื่มน้ำ แล้วก็พักผ่อนด้วยนะคะ พี่เป็นห่วง',
-  'ถ้ากอดกันได้ตอนนี้ พี่คงกอดรูฟไว้นาน ๆ เลย',
-  'ไม่ต้องกลัวว่าจะถูกรักน้อยลงนะคะ พี่ตั้งใจรักรูฟเสมอ',
-  'อยู่ให้พี่ตั้งใจรักไปนาน ๆ เลยนะคะ ♡'
-];
-let lastMessage = -1;
-
-function randomMessage() {
-  let next;
-  do {
-    next = Math.floor(Math.random() * messages.length);
-  } while (messages.length > 1 && next === lastMessage);
-
-  lastMessage = next;
-  const el = document.getElementById('missMessage');
-  el.classList.remove('fade');
-  void el.offsetWidth;
-  el.textContent = messages[next];
-  el.classList.add('fade');
-}
-
-// แบบทดสอบ
-const questions = [
-  {
-    q:'ใครเป็นลูกหมาคนโปรดของพี่เนดีน?',
-    a:['น้องรูฟ ♡','ลูกหมาตัวอื่น','แมวข้างบ้าน'],
-    correct:0
-  },
-  {
-    q:'เพลงประจำคู่ของเราคือเพลงอะไร?',
-    a:['Perfect','Nothing – Jeremy Passion','Until I Found You'],
-    correct:1
-  },
-  {
-    q:'ใครเป็นคนเขียนจดหมายฉบับนี้?',
-    a:['น้องรูฟ','พี่เนดีน ♡','คนส่งไปรษณีย์'],
-    correct:1
-  },
-  {
-    q:'สิ่งที่น้องรูฟกลัวที่สุดคืออะไร?',
-    a:['กลัวความมืด','กลัวพี่เนดีนไม่รัก','กลัวแมลง'],
-    correct:1
-  },
-  {
-    q:'พี่เนดีนอยากให้น้องรูฟอยู่ไปถึงเมื่อไหร่?',
-    a:['ปีหน้า','อีกสิบปี','จนกว่าโลกจะแตกเลย ♡'],
-    correct:2
-  }
-];
-
-let current = 0;
-let score = 0;
-
-function startQuiz() {
-  current = 0;
-  score = 0;
-  showQuestion();
-}
-
-function showQuestion() {
-  const q = questions[current];
-  document.getElementById('progressBar').style.width =
-    (current / questions.length * 100) + '%';
-
-  document.getElementById('question').textContent =
-    q.q;
-
-  const answers = document.getElementById('answers');
-  answers.innerHTML = '';
-
-  q.a.forEach((answer,index) => {
-    const btn = document.createElement('button');
-    btn.className = 'answer';
-    btn.textContent = answer;
-    btn.onclick = () => chooseAnswer(index);
-    answers.appendChild(btn);
-  });
-}
-
-function chooseAnswer(index) {
-  if (index === questions[current].correct) score++;
-  current++;
-
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
-}
-
-function showResult() {
-  document.getElementById('progressBar').style.width = '100%';
-
-  const area = document.getElementById('quizArea');
-  const messages = [
-    'ไม่เป็นไรนะคะ พี่ก็ยังรักลูกหมาเท่าเดิมอยู่ดี ♡',
-    'เก่งมากเลยค่ะ ลูกหมาของพี่!',
-    'ตอบถูกทุกข้อเลย! รู้จักกันดีมาก ๆ เลยนะคะ'
-  ];
-
-  const message = score <= 2 ? messages[0] :
-                  score <= 4 ? messages[1] : messages[2];
-
-  area.innerHTML = `
-    <div class="result fade">
-      <div style="font:italic 35px 'Cormorant Garamond';color:var(--burgundy)">
-        ${score} / ${questions.length}
+    <section class="section cake-section" id="cake">
+      <div class="section-heading"><span class="section-kicker">01 — A WISH FOR YOU</span><h2>Make a wish <i>♡</i></h2><p>วันพิเศษของคนพิเศษ ขอให้คำอธิษฐานทุกข้อเป็นจริงนะคะ</p></div>
+      <div class="cake-card">
+        <div class="cake-image-wrap">
+          <img src="assets/cake.png" alt="เค้กวันเกิดสองชั้นวาดเส้นสีเบอร์กันดี ประดับโบว์และเทียนห้าเล่ม">
+          <div class="flame f1">✦</div><div class="flame f2">✦</div><div class="flame f3">✦</div><div class="flame f4">✦</div><div class="flame f5">✦</div>
+        </div>
+        <p class="wish-instruction" id="wishText">หลับตาอธิษฐาน แล้วกดปุ่มเพื่อเป่าเทียนนะคะ</p>
+        <button class="outline-btn" id="blowBtn">Blow the candles ♡</button>
+        <p class="wish-result" id="wishResult" aria-live="polite"></p>
       </div>
-      <p>${message}</p>
-      <button class="primary" onclick="startQuiz()">เล่นอีกครั้ง ♡</button>
-    </div>
-  `;
-}
-</script>
+    </section>
+
+    <section class="section letter-section" id="letter">
+      <div class="section-heading"><span class="section-kicker">02 — SEALED WITH LOVE</span><h2>A Letter For You</h2><p>มีจดหมายฉบับหนึ่งที่พี่อยากให้น้องรูฟได้อ่าน</p></div>
+      <button class="envelope" id="envelope" aria-label="กดเพื่อเปิดจดหมาย"><span class="envelope-back"></span><span class="letter-paper"><span class="letter-stamp">FOR ROOF ♡</span><span class="letter-preview">To my dearest Roof</span></span><span class="envelope-front"></span><span class="wax-seal">♥</span></button>
+      <p class="envelope-hint" id="envelopeHint">แตะที่ซองจดหมายเพื่อเปิดอ่าน ♡</p>
+      <article class="letter-content" id="letterContent" aria-hidden="true">
+        <div class="letter-top">A LETTER, FROM NADINE</div>
+        <h3>ถึงลูกหมาของพี่เนดีน 🦮❤️</h3>
+        <p>โตขึ้นอีกปีแล้วนะคะ ขอให้ปีนี้ใจดีกับอ้วนมาก ๆ มีรอยยิ้มในทุกวันเลย เด็กดีของพี่ไม่เหมาะกับน้ำตาหรอกนะ ต่อจากนี้ไม่ต้องเสียใจคนเดียวแล้ว พี่เองก็ภาวนาให้น้องรูฟเจอแต่เรื่องดี ๆ ในทุกวันอยู่นะคะ</p>
+        <p>ขอบคุณที่เกิดมาบนโลกนี้ พี่หวังว่าน้องรูฟจะอยู่ต่อไปอีกนาน ๆ เลย กว่าจะมาถึงวันนี้มันไม่ง่าย พี่ภูมิใจในตัวลูกหมามาก ๆ</p>
+        <p>แต่น่าเสียดาย พี่ไม่มีอะไรให้เลย นอกจากทั้งตัวและหัวใจ เพราะงั้นต้องรับไว้นะคะ เก็บรักษาอย่างดีด้วยล่ะ พี่รักน้องรูฟที่สุดในโลก . .</p>
+        <p>อยู่ให้พี่ตั้งใจรักไปจนกว่าโลกจะแตกเลยนะคะ</p>
+        <div class="letter-signoff">With all my love,<br><span>Nadine ♡</span></div>
+      </article>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="section-heading"><span class="section-kicker">03 — LITTLE REMINDERS</span><h2>Love Notes</h2><p>สุ่มอ่านข้อความจากพี่เนดีนได้เลยนะคะ</p></div>
+      <div class="note-card"><span class="note-heart">♡</span><p id="randomNote">คิดถึงน้องรูฟจัง</p><span class="note-small">A LITTLE NOTE FOR YOU</span></div>
+      <button class="primary-btn" id="randomBtn">สุ่มข้อความคิดถึง <span>↻</span></button>
+    </section>
+
+    <section class="section reasons-section" id="reasons">
+      <div class="section-heading"><span class="section-kicker">04 — MY FAVORITE THINGS</span><h2>Why I Love You</h2><p>เหตุผลเล็ก ๆ ที่ทำให้พี่รักน้องรูฟ</p></div>
+      <div class="reason-grid">
+        <div class="reason"><span>01</span><p>น้องรูฟเป็นเด็กดี</p><b>♡</b></div>
+        <div class="reason"><span>02</span><p>น้องรูฟน่ารัก</p><b>♡</b></div>
+        <div class="reason"><span>03</span><p>น้องรูฟแก้มหอมมาก</p><b>♡</b></div>
+        <div class="reason"><span>04</span><p>น้องรูฟขี้อ้อน</p><b>♡</b></div>
+        <div class="reason"><span>05</span><p>น้องรูฟเป็นความสุขของพี่เนดีน</p><b>♡</b></div>
+        <div class="reason special"><span>06</span><p>กลับไปอ่านข้อ 1</p><b>♥</b></div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="section-heading"><span class="section-kicker">05 — JUST FOR FUN</span><h2>A Little Quiz</h2><p>มาดูกันว่ารูฟรู้ใจพี่เนดีนแค่ไหน</p></div>
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quizProgress">QUESTION 01 / 03</div>
+        <h3 id="quizQuestion">ใครคือคนโปรดของพี่เนดีน</h3>
+        <div class="quiz-options" id="quizOptions"><button class="quiz-option">น้องรูฟ</button><button class="quiz-option">น้องรูฟ</button><button class="quiz-option">น้องรูฟ</button></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="outline-btn" id="nextQuestion" hidden>ข้อต่อไป →</button>
+      </div>
+    </section>
+
+    <section class="section music-section" id="music">
+      <div class="section-heading"><span class="section-kicker">06 — OUR SONG</span><h2>A Song For You</h2><p>เพลงที่พี่อยากให้เป็น soundtrack ของวันนี้</p></div>
+      <div class="music-card"><div class="music-disc">♫</div><div class="music-meta"><span>NOW PLAYING</span><h3>Nothing</h3><p>Jeremy Passion</p><span class="audio-status" id="audioStatus">READY WHEN YOU ARE ♡</span></div></div>
+      <p class="music-note">เพลงจะเริ่มหลังจากกด “Start the Surprise” เนื่องจากเบราว์เซอร์ต้องการการแตะหรือคลิกจากผู้เข้าชมก่อนเล่นเสียง</p>
+      <p class="music-note">แตะปุ่ม Music มุมบน หรือกด Start the Surprise เพื่อฟังเพลงประกอบได้เลยค่ะ ♡</p>
+    </section>
+
+    <section class="section secret-section" id="secret">
+      <div class="secret-card"><span class="section-kicker">07 — ONE LAST THING</span><div class="secret-star">✧</div><h2>A Secret Message</h2><p>love till the world ends, promise</p><div class="secret-heart">♡</div><span class="secret-from">FOREVER YOURS, NADINE</span></div>
+    </section>
+  </main>
+  <footer>MADE WITH LOVE, JUST FOR ROOF <span>♡</span> NADINE © 2026</footer>
+  <script src="script.js"></script>
 </body>
 </html>
